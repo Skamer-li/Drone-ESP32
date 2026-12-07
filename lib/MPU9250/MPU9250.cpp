@@ -36,6 +36,12 @@ int16_t MPU9250::readGyroAxe(uint8_t registerHighAddr, uint8_t registerLowAddr) 
     return rawValue / GYRO_SENSITIVITY;
 }
 
+int16_t MPU9250::readAccelAxe(uint8_t registerHighAddr, uint8_t registerLowAddr) {
+    uint8_t accelAxeHigh = readRegister(registerHighAddr);
+    uint8_t accelAxeLow = readRegister(registerLowAddr);
+    return (int16_t)((accelAxeHigh << 8) | accelAxeLow);
+}
+
 // public methods
 
 int16_t MPU9250::getGyroX() {
@@ -48,6 +54,18 @@ int16_t MPU9250::getGyroY() {
 
 int16_t MPU9250::getGyroZ() {
     return readGyroAxe(GYRO_ZOUT_H, GYRO_ZOUT_L);
+}
+
+int16_t MPU9250::getAccelX() {
+    return readAccelAxe(ACCEL_XOUT_H, ACCEL_XOUT_L);
+}
+
+int16_t MPU9250::getAccelY() {
+    return readAccelAxe(ACCEL_YOUT_H, ACCEL_YOUT_L);
+}
+
+int16_t MPU9250::getAccelZ() {
+    return readAccelAxe(ACCEL_ZOUT_H, ACCEL_ZOUT_L);
 }
 
 uint8_t MPU9250::whoAmI() {

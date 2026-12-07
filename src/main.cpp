@@ -7,15 +7,25 @@ static constexpr uint8_t RR_MOTOR_PIN = 17;
 static constexpr uint8_t FL_MOTOR_PIN = 18;
 static constexpr uint8_t RL_MOTOR_PIN = 19;
 
+static constexpr uint8_t IMU_ADDR = 0x68;
+
 MotorController motorController(FL_MOTOR_PIN, FR_MOTOR_PIN, RL_MOTOR_PIN, RR_MOTOR_PIN);
+MPU9250 imu(IMU_ADDR);
 
 void setup() {
+	Serial.begin(115200);
 	motorController.begin();
+	imu.begin();
 }
 
 void loop() {
-	for (int i : {0, 30, 90, 130, 200, 255}) {
-		motorController.setMotorSpeed(RL, i);
-		delay(2500);
-	}
+	Serial.printf("Gyro_X = %d\n", imu.getGyroX());
+	Serial.printf("Gyro_Y = %d\n", imu.getGyroY());
+	Serial.printf("Gyro_Z = %d\n", imu.getGyroZ());
+
+	Serial.printf("Accel_X = %d\n", imu.getAccelX());
+	Serial.printf("Accel_Y = %d\n", imu.getAccelY());
+	Serial.printf("Accel_Z = %d\n", imu.getAccelZ());
+	
+	delay(100);
 }
