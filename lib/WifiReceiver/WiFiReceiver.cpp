@@ -2,15 +2,24 @@
 #include <WiFi.h>
 #include <string>
 #include <Arduino.h>
+#include <functional>
 
 void WiFiReceiver::handlePacket(AsyncUDPPacket packet) {
     Serial.println("RECEIVED!!!");
+
+    if (packet.length() != 1) {
+        Serial.println("Invalid Packet Size");
+        return;
+    }
+
+    inputHandler(packet.data()[0]);
 }
 
-WiFiReceiver::WiFiReceiver(std::string ssid, std::string password, uint16_t port) {
+WiFiReceiver::WiFiReceiver(std::string ssid, std::string password, uint16_t port, std::function<void(int)> inputHandler) {
     this->ssid = ssid;
     this->password = password;
     this->port = port;
+    this->inputHandler = inputHandler;
 }
 
 WiFiError WiFiReceiver::begin() {
@@ -47,5 +56,4 @@ WiFiError WiFiReceiver::begin() {
 
     return WiFiError::None;
 }
-
 

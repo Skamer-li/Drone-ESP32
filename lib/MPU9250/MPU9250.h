@@ -24,26 +24,46 @@ static constexpr uint8_t GYRO_ZOUT_L = 0x48;
 // gyroscope additional info
 static constexpr uint8_t GYRO_SENSITIVITY = 131;
 
+static constexpr unsigned long CALIBRATION_ITERATIONS = 1000;
+static constexpr unsigned long CALIBRATION_INTERVAL = 10;
+
 class MPU9250 {
     private:
         uint8_t imuAddr;
+        unsigned long startTime = 0;
+
+        float gyroCalibrationX = 0.0F;
+        float gyroCalibrationY = 0.0F;
+        float gyroCalibrationZ = 0.0F;
+
+        float pitchG = 0.0F;
+        float rollG = 0.0F;
+        float yawG = 0.0F;
+
         
         void writeRegister(uint8_t regAddr, uint8_t value);
         uint8_t readRegister(uint8_t regAddr);
-        int16_t readGyroAxe(uint8_t registerHighAddr, uint8_t registerLowAddr);   
+        float readGyroAxe(uint8_t registerHighAddr, uint8_t registerLowAddr);   
         int16_t readAccelAxe(uint8_t registerHighAddr, uint8_t registerLowAddr); 
 
     public:
         MPU9250(uint8_t imuAddr);
         void begin();
+        void calibrateSensor();
 
-        int16_t getGyroX();
-        int16_t getGyroY();
-        int16_t getGyroZ();
+        float getGyroX();
+        float getGyroY();
+        float getGyroZ();
 
         int16_t getAccelX();
         int16_t getAccelY();
         int16_t getAccelZ();
+
+        void calculateAngles();
+
+        float getPitchG();
+        float getRollG();
+        float getYawG();
 
         uint8_t whoAmI();
 };
